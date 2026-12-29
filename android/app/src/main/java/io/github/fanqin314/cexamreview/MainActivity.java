@@ -19,8 +19,8 @@ import android.webkit.WebViewClient;
  */
 public class MainActivity extends Activity {
 
-    private static final String START_URL = "https://fanqin314.github.io/c-exam-review/";
-    private static final String SITE_HOST = "fanqin314.github.io";
+    private static final String START_URL = "https://c-exam-20.app.workbuddy.host/?sharecode=ZV7FH7DZ6B";
+    private static final String SITE_HOST = "c-exam-20.app.workbuddy.host";
 
     private WebView web;
 
