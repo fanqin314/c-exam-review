@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>C语言 · 20题合订速查</title>
+<style>
+:root{--paper:#F4F7F6;--paper-2:#EDF3F1;--card:#FFFFFF;--ink:#20242A;--ink-2:#5D6973;--ac:#7FA6AC;--ac-deep:#4C7B83;--rule:#E3EAE7;--soft:0 2px 10px rgba(44,78,84,.05);--mono:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+.app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;background:var(--paper);position:relative}
+.hero{flex-shrink:0;padding:calc(.48rem + env(safe-area-inset-top,0px)) 1rem .48rem;background:var(--paper-2);border-bottom:1px solid var(--rule)}
+.hero h1{font-size:.94rem;font-weight:800;margin:0;letter-spacing:-.01em;display:block;white-space:nowrap;overflow:hidden}
+.hero h1 small{display:block;font-size:.7rem;font-weight:600;color:var(--ac-deep);margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-bar{display:flex;align-items:center;gap:.55rem;margin-top:.34rem}
+.track{flex:1;height:5px;border-radius:6px;background:var(--card);overflow:hidden}
+.fill{height:100%;width:0;background:var(--ac-deep);border-radius:6px;transition:width .35s}
+.num{font-family:var(--mono);font-size:.72rem;color:var(--ac-deep);font-weight:800}
+.filters{flex-shrink:0;display:flex;gap:.3rem;overflow-x:auto;padding:.42rem .7rem;background:var(--paper);border-bottom:1px solid var(--rule);scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--rule);background:var(--card);color:var(--ink-2);border-radius:99px;padding:.28rem .66rem;font-size:.78rem;font-weight:700;cursor:pointer}
+.chip.on{background:var(--ac-deep);color:#fff;border-color:transparent}
+.main{flex:1;min-height:0;overflow-y:auto;padding:.65rem .8rem 1.6rem;overscroll-behavior:contain}
+.ghead{display:flex;align-items:center;gap:.42rem;font-size:.9rem;font-weight:800;color:var(--ink);margin:.55rem .1rem .5rem}
+.ghead .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.ghead span.desc{font-size:.72rem;font-weight:600;color:var(--ink-2)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:.72rem .8rem .68rem;box-shadow:var(--soft);margin-bottom:.55rem}
+.ctop{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.4rem}
+.cid{font-family:var(--mono);font-size:.76rem;font-weight:800;color:#fff;background:var(--gc);border-radius:7px;padding:.14rem .45rem}
+.tag{font-size:.72rem;font-weight:700;color:var(--ac-deep);background:var(--paper-2);border-radius:6px;padding:.14rem .45rem}
+.got{margin-left:auto;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);border-radius:99px;font-size:.72rem;font-weight:700;padding:.16rem .55rem;cursor:pointer}
+.got.y{background:#E7F2EE;color:#2E7A63;border-color:#C6E3D9}
+.stem{font-size:.94rem;line-height:1.62;color:var(--ink);margin:.15rem 0 .4rem}
+.tip{font-size:.8rem;line-height:1.55;color:var(--ink-2);background:var(--paper);border-radius:8px;padding:.35rem .55rem;margin-bottom:.45rem}
+.tip b{color:var(--ac-deep)}
+details{border-top:1px dashed var(--rule);padding-top:.4rem}
+summary{cursor:pointer;font-size:.82rem;font-weight:800;color:var(--ac-deep);list-style:none;display:flex;align-items:center;gap:.3rem;padding:.12rem 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";font-size:.9rem;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+pre{margin:.45rem 0 .35rem;padding:.6rem .7rem;background:#F7F9F8;border:1px solid var(--rule);border-radius:9px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.62;color:#22323A;white-space:pre}
+.key{font-size:.82rem;line-height:1.58;color:var(--ink);background:var(--paper-2);border-radius:8px;padding:.38rem .55rem;margin-bottom:.42rem}
+.key b{color:var(--ac-deep)}
+.out{font-size:.78rem;color:var(--ac-deep);margin:.2rem 0 .42rem;font-family:var(--mono)}
+.fnote{font-size:.74rem;color:var(--ink-2);margin:.2rem .8rem .5rem}
+.pit{font-size:.8rem;line-height:1.55;color:#9A4B3E;background:#FBF2F0;border-radius:8px;padding:.35rem .55rem;margin-top:.3rem}
+.pit b{color:#9A4B3E}
+.toast{position:absolute;left:50%;bottom:calc(1.1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(10px);background:#263B40;color:#fff;padding:.42rem .9rem;border-radius:99px;font-size:.8rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:9;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:360px){.stem{font-size:.9rem}pre{font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hero">
+    <h1>🧪 C语言 · 20题合订速查<small>6 类 × 3 题 · 顺序结构（无 if / 循环 / 函数）</small></h1>
+    <div class="hero-bar"><div class="track"><div class="fill" id="fill"></div></div><span class="num" id="num">0 / 20</span></div>
+  </div>
+  <div class="fnote">#1~#14 为 14 题练习，「流#1~#6」为流出题 · 代码默认展开可直接抄 · 全部已编译核对</div>
+  <div class="filters" id="filters"></div>
+  <div class="filters" id="filters2" style="margin-top:.2rem"></div>
+  <div class="main" id="main"></div>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+var GROUPS=[{"n": "① 穷举与循环", "c": "#5F8F97", "d": "14题 #1 #3 #6 #7"}, {"n": "② 数组与字符串", "c": "#B58456", "d": "14题 #2 #4 #5"}, {"n": "③ 子函数", "c": "#7C7CA8", "d": "14题 #8 ~ #11"}, {"n": "④ 指针", "c": "#7B8F6A", "d": "14题 #12 ~ #14"}, {"n": "流出 · 20分档", "c": "#7B8F6A", "d": "流出 #2 #3 · 一个式子 / 一个判断"}, {"n": "流出 · 30分档", "c": "#B58456", "d": "流出 #5 · 多分支"}, {"n": "流出 · 50分档", "c": "#5F8F97", "d": "流出 #1 #4 #6 · 结构体 / 函数 / 二维数组"}];
+var DATA=[{"no": 1, "g": 0, "title": "三位数：十位=百位+个位", "tag": "拆位 + 穷举", "stem": "输出所有满足「十位数字 = 百位数字 + 个位数字」的三位数，各数之间空格隔开。", "key": "百位 <b>a=n/100</b>、十位 <b>b=n/10%10</b>、个位 <b>c=n%10</b>，验 <b>b == a + c</b>。", "out": "110 121 132 ... 990（共 45 个）", "code": "#include <stdio.h>\n\nint main(void)\n{\n    int n, a, b, c;\n    for (n = 100; n <= 999; n++) {\n        a = n / 100;        /* 百位 */\n        b = n / 10 % 10;    /* 十位 */\n        c = n % 10;         /* 个位 */\n        if (b == a + c) {\n            printf(\"%d \", n);\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}\n", "pit": "十位必须先 <b>/10 再 %10</b>；别把「十位=百位+个位」写成 <b>b == a - c</b>。", "id": "14-1", "src": 1, "score": 30, "cid": "#1"}, {"no": 2, "g": 1, "title": "统计 hammo 中 m 的次数", "tag": "字符串遍历 + 计数", "stem": "给定 char s[] = \"hammo\"，统计字符 'm' 出现的次数并输出。", "key": "字符串以 <b>'\\0'</b> 结尾，循环条件写 <b>s[i] != '\\0'</b>；每碰到一个 <b>'m'</b> 就 <b>cnt++</b>。", "out": "2", "code": "#include <stdio.h>\n\nint main(void)\n{\n    char s[] = \"hammo\";\n    int i, cnt = 0;\n    for (i = 0; s[i] != '\\0'; i++) {\n        if (s[i] == 'm') {\n            cnt++;\n        }\n    }\n    printf(\"%d\\n\", cnt);\n    return 0;\n}\n", "pit": "<b>cnt = 0</b> 放循环外；字符常量用单引号 <b>'m'</b>，不是双引号。", "id": "14-2", "src": 1, "score": 30, "cid": "#2"}, {"no": 3, "g": 0, "title": "100~500 水仙花数", "tag": "拆位 + 立方和", "stem": "输出 100~500 之间所有水仙花数（各位数字立方和等于该数本身），空格隔开。", "key": "拆出个位 <b>g=n%10</b>、十位 <b>s=n/10%10</b>、百位 <b>b=n/100</b>，验 <b>g*g*g + s*s*s + b*b*b == n</b>。", "out": "153 370 371 407", "code": "#include <stdio.h>\n\nint main(void)\n{\n    int n, g, s, b, sum;\n    for (n = 100; n <= 500; n++) {\n        g = n % 10;\n        s = n / 10 % 10;\n        b = n / 100;\n        sum = g*g*g + s*s*s + b*b*b;\n        if (sum == n) {\n            printf(\"%d \", n);\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}\n", "pit": "立方是连乘三次，不是 <b>g*3</b>；上界按题面 <b>500</b> 不是 999。", "id": "14-3", "src": 1, "score": 30, "cid": "#3"}, {"no": 4, "g": 1, "title": "判断 aegf 是否包含 m", "tag": "标志变量 found", "stem": "给定 char s[] = \"aegf\"，判断是否包含字符 'm'，输出「包含 m」或「不包含 m」。", "key": "先假设 <b>found = 0</b>，遍历时碰到 'm' 置 <b>found = 1</b>，循环结束按 found 分支打印。", "out": "不包含 m", "code": "#include <stdio.h>\n\nint main(void)\n{\n    char s[] = \"aegf\";\n    int i, found = 0;\n    for (i = 0; s[i] != '\\0'; i++) {\n        if (s[i] == 'm') {\n            found = 1;\n        }\n    }\n    if (found == 1) {\n        printf(\"包含 m\\n\");\n    } else {\n        printf(\"不包含 m\\n\");\n    }\n    return 0;\n}\n", "pit": "别在循环里一碰到不等于 'm' 就立刻打印「不包含」——得把整个串扫完才能下结论。", "id": "14-4", "src": 1, "score": 30, "cid": "#4"}, {"no": 5, "g": 1, "title": "给定数组找最大值", "tag": "打擂台", "stem": "给定 int a[] = {12,5,27,8,19,3}，找出最大值并输出。", "key": "擂主 <b>max = a[0]</b>，循环从 <b>i=1</b> 到 <b>i&lt;6</b>，遇 <b>a[i] &gt; max</b> 就换。", "out": "27", "code": "#include <stdio.h>\n\nint main(void)\n{\n    int a[] = {12, 5, 27, 8, 19, 3};\n    int i, max = a[0];\n    for (i = 1; i < 6; i++) {\n        if (a[i] > max) {\n            max = a[i];\n        }\n    }\n    printf(\"%d\\n\", max);\n    return 0;\n}\n", "pit": "长度是 6，下标只到 <b>5</b>，条件 <b>i &lt; 6</b> 别写 &lt;=6。", "id": "14-5", "src": 1, "score": 30, "cid": "#5"}, {"no": 6, "g": 0, "title": "1000~2000 最小能被 11 和 17 整除", "tag": "穷举 + break", "stem": "求 1000~2000 之间最小的、同时能被 11 和 17 整除的数。", "key": "从 1000 往上挨个试，验 <b>n % 11 == 0 &amp;&amp; n % 17 == 0</b>，命中就打印并 <b>break</b>。", "out": "1122", "code": "#include <stdio.h>\n\nint main(void)\n{\n    int n;\n    for (n = 1000; n <= 2000; n++) {\n        if (n % 11 == 0 && n % 17 == 0) {\n            printf(\"%d\\n\", n);\n            break;\n        }\n    }\n    return 0;\n}\n", "pit": "要「最小」就得从小的往大的试并 <b>break</b>；「同时」用 <b>&amp;&amp;</b> 不是 ||。", "id": "14-6", "src": 1, "score": 30, "cid": "#6"}, {"no": 7, "g": 0, "title": "while 求 1~100 的和", "tag": "while 三件事", "stem": "用 while 循环求 1~100 的和并输出。", "key": "<b>i=1; sum=0;</b> 写在 while 前；<b>while (i&lt;=100)</b> 里 <b>sum += i; i++;</b>。", "out": "5050", "code": "#include <stdio.h>\n\nint main(void)\n{\n    int i = 1, sum = 0;\n    while (i <= 100) {\n        sum = sum + i;\n        i++;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n", "pit": "累加从 <b>0</b> 起；漏了 <b>i++</b> 就死循环。", "id": "14-7", "src": 1, "score": 30, "cid": "#7"}, {"no": 8, "g": 2, "title": "子函数：统计偶数个数", "tag": "数组传参 + 计数", "stem": "给定 int a[7]={3,8,1,6,2,9,4}，编写子函数统计偶数个数，主函数输出结果。", "key": "子函数收 <b>(int *p, int n)</b>，遍历验 <b>p[i] % 2 == 0</b>，<b>return c;</b>；main 里 <b>printf(\"%d\\n\", count_even(a, 7));</b>。", "out": "4", "code": "#include <stdio.h>\n\nint count_even(int *p, int n)\n{\n    int i, c = 0;\n    for (i = 0; i < n; i++) {\n        if (p[i] % 2 == 0) {\n            c++;\n        }\n    }\n    return c;\n}\n\nint main(void)\n{\n    int a[7] = {3, 8, 1, 6, 2, 9, 4};\n    printf(\"%d\\n\", count_even(a, 7));\n    return 0;\n}\n", "pit": "传数组只写数组名 <b>a</b> 不带下标；子函数前面类型写 <b>int</b>（要交回个数），不能 void。", "id": "14-8", "src": 1, "score": 50, "cid": "#8"}, {"no": 9, "g": 2, "title": "子函数：3x3 主对角线之和", "tag": "二维数组", "stem": "给定 int a[3][3]={{2,4,5},{6,8,7},{1,3,9}}，编写子函数用 for 计算主对角线三个元素之和。", "key": "主对角线就是行列号相等：<b>a[0][0]、a[1][1]、a[2][2]</b>，一个 <b>for</b> 累加 <b>a[i][i]</b>。", "out": "19", "code": "#include <stdio.h>\n\nint diag_sum(int a[3][3])\n{\n    int i, s = 0;\n    for (i = 0; i < 3; i++) {\n        s = s + a[i][i];\n    }\n    return s;\n}\n\nint main(void)\n{\n    int a[3][3] = {{2, 4, 5}, {6, 8, 7}, {1, 3, 9}};\n    printf(\"%d\\n\", diag_sum(a));\n    return 0;\n}\n", "pit": "函数参数写 <b>int a[3][3]</b>（第二维长度不能省）；别与主对角线 <b>a[i][2-i]</b> 混。", "id": "14-9", "src": 1, "score": 50, "cid": "#9"}, {"no": 10, "g": 2, "title": "子函数：统计大写字母个数", "tag": "字符范围判断", "stem": "给定 char str[]=\"HelloWorld2026\"，编写子函数统计大写字母（'A'-'Z'）的个数并输出。", "key": "遍历到 <b>'\\0'</b>，验 <b>p[i] &gt;= 'A' &amp;&amp; p[i] &lt;= 'Z'</b>，命中 <b>c++</b>。", "out": "2", "code": "#include <stdio.h>\n\nint count_upper(char *p)\n{\n    int i, c = 0;\n    for (i = 0; p[i] != '\\0'; i++) {\n        if (p[i] >= 'A' && p[i] <= 'Z') {\n            c++;\n        }\n    }\n    return c;\n}\n\nint main(void)\n{\n    char str[] = \"HelloWorld2026\";\n    printf(\"%d\\n\", count_upper(str));\n    return 0;\n}\n", "pit": "范围判断必须用 <b>&amp;&amp;</b>（同时满足）；写 || 会把所有字符都算上。", "id": "14-10", "src": 1, "score": 50, "cid": "#10"}, {"no": 11, "g": 2, "title": "子函数：字符串原地逆序", "tag": "双指针夹逼", "stem": "给定 char s[]=\"ajcdgf\"，编写子函数将字符串原地逆序存放，主函数输出逆序结果。", "key": "先测长度 <b>len</b>，<b>i=0, j=len-1</b> 向中间夹：<b>t=p[i]; p[i]=p[j]; p[j]=t;</b>，条件 <b>i &lt; j</b>。", "out": "fgdcja", "code": "#include <stdio.h>\n\nvoid reverse(char *p)\n{\n    int len = 0, i = 0, j, t;\n    while (p[len] != '\\0') {   /* 先测长度 */\n        len++;\n    }\n    j = len - 1;                 /* j 指向最后一个字符 */\n    while (i < j) {\n        t = p[i]; p[i] = p[j]; p[j] = t;\n        i++; j--;\n    }\n}\n\nint main(void)\n{\n    char s[] = \"ajcdgf\";\n    reverse(s);\n    printf(\"%s\\n\", s);\n    return 0;\n}\n", "pit": "「原地」= 不能另开数组；<b>j</b> 从 <b>len-1</b> 起（不是 len，那格是 '\\0'）。", "id": "14-11", "src": 1, "score": 50, "cid": "#11"}, {"no": 12, "g": 3, "title": "指针：相邻元素两两交换", "tag": "步长 2 + 指针下标", "stem": "给定 int arr[8]={1..8}，编写子函数用指针把相邻元素两两交换（1↔2, 3↔4...），输出数组。", "key": "<b>for (i=0; i+1&lt;n; i+=2)</b>，借 <b>t</b> 交换 <b>p[i]</b> 与 <b>p[i+1]</b>。", "out": "2 1 4 3 6 5 8 7", "code": "#include <stdio.h>\n\nvoid swap_pair(int *p, int n)\n{\n    int i, t;\n    for (i = 0; i + 1 < n; i += 2) {\n        t = p[i];\n        p[i] = p[i + 1];\n        p[i + 1] = t;\n    }\n}\n\nint main(void)\n{\n    int arr[8] = {1, 2, 3, 4, 5, 6, 7, 8};\n    int i;\n    swap_pair(arr, 8);\n    for (i = 0; i < 8; i++) {\n        printf(\"%d \", arr[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n", "pit": "<b>i += 2</b> 每次跳两格；条件 <b>i+1 &lt; n</b> 防止奇数长度时越界。", "id": "14-12", "src": 1, "score": 50, "cid": "#12"}, {"no": 13, "g": 3, "title": "指针：每个元素加 1", "tag": "*(p+i) 取值改写", "stem": "给定 int arr[8]={1..8}，编写子函数用指针把每个元素都加 1，主函数输出修改后的数组。", "key": "<b>*(p + i) = *(p + i) + 1;</b> —— <b>p+i</b> 是第 i 格地址，<b>*(p+i)</b> 是那格里的数。", "out": "2 3 4 5 6 7 8 9", "code": "#include <stdio.h>\n\nvoid add_one(int *p, int n)\n{\n    int i;\n    for (i = 0; i < n; i++) {\n        *(p + i) = *(p + i) + 1;\n    }\n}\n\nint main(void)\n{\n    int arr[8] = {1, 2, 3, 4, 5, 6, 7, 8};\n    int i;\n    add_one(arr, 8);\n    for (i = 0; i < 8; i++) {\n        printf(\"%d \", arr[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n", "pit": "必须写 <b>*(p+i)</b> 取值再改；只写 <b>p+i</b> 改的是地址，且 p 本身别乱动，否则后面找不到首地址。", "id": "14-13", "src": 1, "score": 50, "cid": "#13"}, {"no": 14, "g": 3, "title": "指针：首尾元素互换", "tag": "*p 与 *(p+n-1)", "stem": "给定 int arr[8]={1..8}，编写子函数用指针将第一个元素和最后一个元素互换，输出数组。", "key": "首元素是 <b>*p</b>，尾元素是 <b>*(p + n - 1)</b>，借 <b>t</b> 三步交换。", "out": "8 2 3 4 5 6 7 1", "code": "#include <stdio.h>\n\nvoid swap_ends(int *p, int n)\n{\n    int t;\n    t = *p;\n    *p = *(p + n - 1);\n    *(p + n - 1) = t;\n}\n\nint main(void)\n{\n    int arr[8] = {1, 2, 3, 4, 5, 6, 7, 8};\n    int i;\n    swap_ends(arr, 8);\n    for (i = 0; i < 8; i++) {\n        printf(\"%d \", arr[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n", "pit": "最后一个下标是 <b>n-1</b> 不是 n；交换必须借第三方 <b>t</b>。", "id": "14-14", "src": 1, "score": 50, "cid": "#14"}, {"no": 1, "g": 2, "title": "结构体：6 种水果销售额最高", "tag": "50分 · 几乎就是老师 #7 换皮", "stem": "6 种水果（编号、名字、单价、销量），输入全部信息，算每种销售额（单价×销量），输出销售额最高的水果。", "key": "<b>struct Fruit { int num; char name[20]; double price; int qty; };</b>；读入时顺手 <b>money[i] = price * qty;</b>；对 <b>money[]</b> 打擂台记下标 <b>k</b>，最后打印 <b>f[k].num / name / money[k]</b>。", "out": "输出：6 西瓜 40.00", "code": "#include <stdio.h>\n\nstruct Fruit {\n    int num;\n    char name[20];\n    double price;\n    int qty;\n};\n\nint main(void)\n{\n    struct Fruit f[6];\n    double money[6], max;\n    int i, k = 0;\n    for (i = 0; i < 6; i++) {\n        scanf(\"%d %s %lf %d\", &f[i].num, f[i].name, &f[i].price, &f[i].qty);\n        money[i] = f[i].price * f[i].qty;\n    }\n    max = money[0];\n    for (i = 1; i < 6; i++) {\n        if (money[i] > max) {\n            max = money[i];\n            k = i;\n        }\n    }\n    printf(\"%d %s %.2f\\n\", f[k].num, f[k].name, max);\n    return 0;\n}\n", "pit": "跟老师给的 #7「5 种商品销售额与平均」只差两处：<b>5→6</b>、<b>不用算平均</b>；<b>name 前不加 &amp;</b>，price 前要 <b>&amp;</b>。", "id": "6-1", "src": 2, "score": 50, "cid": "流#1"}, {"no": 2, "g": 0, "title": "输入整数判断奇偶", "tag": "20分档 · % 取余", "stem": "输入一个整数，判断它是偶数还是奇数并输出。", "key": "读进 <b>n</b>，验 <b>n % 2 == 0</b> → 偶数，否则奇数。", "out": "输出（输入 7）：奇数", "code": "#include <stdio.h>\n\nint main(void)\n{\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 2 == 0) {\n        printf(\"偶数\\n\");\n    } else {\n        printf(\"奇数\\n\");\n    }\n    return 0;\n}\n", "pit": "<b>==</b> 是判断、<b>=</b> 是赋值，别写成 <b>n % 2 = 0</b>；负数也能正确判断（-3%2=-1≠0 → 奇数）。", "id": "6-2", "src": 2, "score": 20, "cid": "流#2"}, {"no": 3, "g": 0, "title": "40 天换算几周零几天", "tag": "20分档 · 整除 + 取余", "stem": "40 可以换算成几周零几天，输出周数和剩余天数。", "key": "一周 7 天：<b>week = days / 7;</b>（整除取商），<b>rest = days % 7;</b>（取余得剩下几天）。", "out": "输出：5 5", "code": "#include <stdio.h>\n\nint main(void)\n{\n    int days = 40, week, rest;\n    week = days / 7;\n    rest = days % 7;\n    printf(\"%d %d\\n\", week, rest);\n    return 0;\n}\n", "pit": "<b>/</b> 和 <b>%</b> 配对用：int 相除只留整数商；<b>40/7=5，40%7=5</b>。", "id": "6-3", "src": 2, "score": 20, "cid": "流#3"}, {"no": 4, "g": 2, "title": "自定义函数计算 5!", "tag": "50分档 · 最简函数", "stem": "编写自定义函数并调用，计算 5!。", "key": "写一台 <b>int fac(int k)</b>：<b>f = 1</b> 起步、<b>for(i=1;i&lt;=k;i++) f = f * i;</b>、<b>return f;</b>；main 里 <b>printf(\"%d\\n\", fac(5));</b>。", "out": "输出：120", "code": "#include <stdio.h>\n\nint fac(int k)\n{\n    int f = 1, i;\n    for (i = 1; i <= k; i++) {\n        f = f * i;\n    }\n    return f;\n}\n\nint main(void)\n{\n    printf(\"%d\\n\", fac(5));\n    return 0;\n}\n", "pit": "累乘从 <b>1</b> 起不是 0；<b>i &lt;= k</b> 连 5 自己乘进去；别忘了 <b>return f;</b>。", "id": "6-4", "src": 2, "score": 50, "cid": "流#4"}, {"no": 5, "g": 1, "title": "百分制成绩输出等级 A~E", "tag": "30分档 · if/else if 阶梯", "stem": "输入百分制成绩，90-100 为 A，80-89 为 B，70-79 为 C，60-69 为 D，0-59 为 E。", "key": "从高到低一档档筛：<b>if (s&gt;=90) A; else if (s&gt;=80) B; else if (s&gt;=70) C; else if (s&gt;=60) D; else E;</b>。", "out": "输出（输入 85）：B", "code": "#include <stdio.h>\n\nint main(void)\n{\n    int s;\n    scanf(\"%d\", &s);\n    if (s >= 90) {\n        printf(\"A\\n\");\n    } else if (s >= 80) {\n        printf(\"B\\n\");\n    } else if (s >= 70) {\n        printf(\"C\\n\");\n    } else if (s >= 60) {\n        printf(\"D\\n\");\n    } else {\n        printf(\"E\\n\");\n    }\n    return 0;\n}\n", "pit": "<b>必须从高往低写</b>；前面挡掉了更高的，后面不用再写 <b>s&lt;90</b> 这种下界，少写一半条件还不容易错。", "id": "6-5", "src": 2, "score": 30, "cid": "流#5"}, {"no": 6, "g": 2, "title": "3x3 行列互换后第三行之和", "tag": "50分档 · 二维数组转置", "stem": "将 3 行 3 列数组（9 8 7 / 6 5 4 / 3 2 1）行列互换，并计算互换后第三行元素之和。", "key": "开 <b>b[3][3]</b>，双重 for 里 <b>b[j][i] = a[i][j];</b> 完成转置；再 <b>for(j=0;j&lt;3;j++) s += b[2][j];</b>（第三行下标是 <b>2</b>）。", "out": "输出：12（转置后第三行 7 4 1）", "code": "#include <stdio.h>\n\nint main(void)\n{\n    int a[3][3] = {{9, 8, 7}, {6, 5, 4}, {3, 2, 1}};\n    int b[3][3], i, j, s = 0;\n    for (i = 0; i < 3; i++) {\n        for (j = 0; j < 3; j++) {\n            b[j][i] = a[i][j];\n        }\n    }\n    for (j = 0; j < 3; j++) {\n        s = s + b[2][j];\n    }\n    printf(\"%d\\n\", s);\n    return 0;\n}\n", "pit": "转置是 <b>b[j][i] = a[i][j]</b>（下标交叉），别写反成 b[i][j]；「第三行」下标 <b>2</b> 不是 3。", "id": "6-6", "src": 2, "score": 50, "cid": "流#6"}];
+var KEY='c_exam_all_v1';
+var done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+var cur=-1, scrollMemo={}, lastView=-2;
+var VIEWS=[
+  {k:'all',t:'全部 20'},
+  {k:'src1',t:'14题 14'},
+  {k:'src2',t:'流出 6'},
+  {k:'s20',t:'20分'},
+  {k:'s30',t:'30分'},
+  {k:'s50',t:'50分'}
+];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},1600)}
+function match(q){
+  if(cur==='all'||cur===-1) return true;
+  if(cur==='src1') return q.src===1;
+  if(cur==='src2') return q.src===2;
+  if(cur==='s20') return q.score===20;
+  if(cur==='s30') return q.score===30;
+  if(cur==='s50') return q.score===50;
+  return q.g===cur;
+}
+function render(){
+  if(lastView!==-2) scrollMemo[lastView]=document.getElementById('main').scrollTop;
+  document.getElementById('filters').innerHTML=VIEWS.map(function(v){
+    return '<button class="chip'+(cur===v.k?' on':'')+'" data-k="'+v.k+'">'+v.t+'</button>'
+  }).join('');
+  document.getElementById('filters2').innerHTML=GROUPS.map(function(g,i){
+    return '<button class="chip'+(cur===i?' on':'')+'" data-i="'+i+'">'+g.n+'</button>'
+  }).join('');
+  var h='';
+  GROUPS.forEach(function(g,i){
+    var list=DATA.filter(function(q){return q.g===i && match(q)});
+    if(!list.length) return;
+    h+='<div class="ghead"><span class="dot" style="background:'+g.c+'"></span>'+g.n+'<span class="desc">'+g.d+'</span></div>';
+    list.forEach(function(q){
+      var id=q.id, y=!!done[id];
+      h+='<div class="card" style="--gc:'+g.c+'">'
+        +'<div class="ctop"><span class="cid">'+q.cid+'</span><span class="tag">'+q.score+'分 · '+esc(q.tag)+'</span><span class="got'+(y?' y':'')+'" data-id="'+id+'">'+(y?'✓ 抄通了':'○ 抄通了')+'</span></div>'
+        +'<div class="stem"><b>'+esc(q.title)+'</b> · '+esc(q.stem)+'</div>'
+        +'<div class="tip">💡 '+q.key+'</div>'
+        +'<pre>'+esc(q.code)+'</pre>'
+        +'<div class="out">输出：'+esc(q.out)+'</div>'
+        +'<div class="pit">⚠️ '+q.pit+'</div></div>';
+    });
+  });
+  document.getElementById('main').innerHTML=h;
+  document.getElementById('main').scrollTop=scrollMemo[cur]||0;
+  lastView=cur;
+  var n=Object.keys(done).filter(function(k){return done[k]}).length;
+  document.getElementById('num').textContent=n+' / 20';
+  document.getElementById('fill').style.width=(n/20*100)+'%';
+}
+document.getElementById('filters').addEventListener('click',function(e){
+  var b=e.target.closest('.chip');if(!b)return;cur=b.getAttribute('data-k');render();
+});
+document.getElementById('filters2').addEventListener('click',function(e){
+  var b=e.target.closest('.chip');if(!b)return;cur=+b.getAttribute('data-i');render();
+});
+document.getElementById('main').addEventListener('click',function(e){
+  var b=e.target.closest('.got');if(!b)return;var id=b.getAttribute('data-id');done[id]=!done[id];
+  try{localStorage.setItem(KEY,JSON.stringify(done))}catch(err){}
+  render();toast(done[id]?'已标记 '+id+' 抄通了':'已取消 '+id);
+});
+render();
+
+</script>
+</body>
+</html>
